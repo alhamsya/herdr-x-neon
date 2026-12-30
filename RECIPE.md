@@ -4,6 +4,8 @@ Herdr's default layout in a Hyper-style neon look: a dark navy window where ever
 
 ![Neon](preview.png)
 
+(A real screenshot of a demo space. The other spaces and agents in the sidebar were masked.)
+
 ## What you see
 
 Left to right, the same regions as Herdr's `main` layout:
@@ -44,6 +46,7 @@ Left to right, the same regions as Herdr's `main` layout:
   - Active tab: height `TAB_HEIGHT - 3` (32 px), `border_t(1).border_l(1).border_r(1)` in `NEON`. Its slot gets `items_end().px(3)` and two absolute halo boxes behind the tab: `left(0).right(0).top(0).bottom(2).rounded_t(12)` in `HALO2`, `left(2).right(2).top(2).bottom(1).rounded_t(10)` in `HALO1`.
   - Inactive tabs: height `TAB_HEIGHT - 4` (31 px), slot aligned to the top.
   - The curved "foot" SVGs beside the active tab are gone.
+  - The fades over tabs that scroll out are `top(0).bottom(4)` instead of full height, so they don't cover the frame's top edge.
 - Shipped mods used as they are: `sheet-side`, `sheet-pane`, `files`, `changes`, `menu`, `new-menu`.
 - `herdr` functions in `neon-tabs`: the same as `sheet-tabs` (`spaces`, `panes`, `layout`, `theme`, `settings`, `window`, `shared`, `run`, `openOverlay`). No programs run, no network, no files read.
 
@@ -55,7 +58,7 @@ Left to right, the same regions as Herdr's `main` layout:
 - **The frame is square.** `corners` and `radius` on `sheet` don't work with this build: the sides are separate nodes.
 - The top edge is positioned from the layout's margins: 8 px on the right, and on the left 8 px or 0 depending on whether `sheet-left-margin` is hidden. Change those margins and the three boxes in `main.js` must follow.
 - The active tab must reach the bottom of the tab row to cover the top edge. Padding under the tab row breaks the join.
-- **Pane gaps** (Settings > Look) other than Off set `corners` on the panes and a `chrome` background on `sheet`; the frame stays, but the look is untested there.
+- **Pane gaps** (Settings > Look) other than Off turn the panes into rounded cards with their own 1 px `#7fffe5` border on a `chrome` sheet, inside the square frame: two lines, a gap apart. Checked at 4; the look is designed for Off.
 - Made for the dark theme only. Built and checked on Herdr 0.1.21, macOS.
 - `neon-tabs` is a copy: it doesn't get later fixes to Herdr's `sheet-tabs`.
 
@@ -66,3 +69,4 @@ Left to right, the same regions as Herdr's `main` layout:
 - Selecting another tab moves the opening to it.
 - A split shows a cyan line between the panes.
 - Hiding the sidebar leaves the frame closed at its top-left corner, 8 px from the window edge.
+- With more tabs than fit, the line under the tab bar stays unbroken under the fade and the `n ›` pill.

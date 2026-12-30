@@ -313,7 +313,7 @@
               "size": {
                 "px": 8
               },
-              "hidden": false
+              "hidden": true
             },
             {
               "id": "frame-col-2",
