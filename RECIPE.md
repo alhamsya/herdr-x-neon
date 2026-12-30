@@ -1,8 +1,8 @@
-# Neon
+# X-Neon
 
 Herdr's default layout in a Hyper-style neon look: a dark navy window where every line is cyan, and one glowing frame runs around the terminal and up around the active tab, so the tab and the terminal read as a single shape.
 
-![Neon](preview.png)
+![X-Neon](preview.png)
 
 (A real screenshot of a demo space. The other spaces and agents in the sidebar were masked.)
 
@@ -15,7 +15,7 @@ Left to right, the same regions as Herdr's `main` layout:
 - **Terminal sheet**, filling the rest, on `background` `#0b1020`, 8 px from the window's right edge and 5 px from the bottom. A square 1 px `#7fffe5` frame runs around it. Its top edge stops at the active tab and continues up around it.
 - **Halo.** Outside the frame, all the way round the sheet and the active tab: 1 px of `#3c8781`, then 2 px of `#213e4a`. The halo's top corners over the tab are rounded (10 px and 12 px); everywhere else it is square.
 - **Split panes** are divided by a 1 px `#7fffe5` line. The focused pane gets a 1 px `#7fffe5` outline.
-- **Theme `neon`:** terminal text `#e6edf3`, cursor `#ffd166`, selection `#245052`, accent `#64f4d4`, every panel border `#7fffe5`. ANSI 0–7: `#0b1020 #ff6b6b #7ae582 #ffd166 #5cc8ff #ff7ac6 #64f4d4 #d6deeb`; 8–15: `#4b5565 #ff8585 #9cffb0 #ffe08a #8ad8ff #ffa3d7 #9bf9e2 #ffffff`.
+- **Theme `x-neon`:** terminal text `#e6edf3`, cursor `#ffd166`, selection `#245052`, accent `#64f4d4`, every panel border `#7fffe5`. ANSI 0–7: `#0b1020 #ff6b6b #7ae582 #ffd166 #5cc8ff #ff7ac6 #64f4d4 #d6deeb`; 8–15: `#4b5565 #ff8585 #9cffb0 #ffe08a #8ad8ff #ffa3d7 #9bf9e2 #ffffff`.
 
 ## How it behaves
 
@@ -28,8 +28,8 @@ Left to right, the same regions as Herdr's `main` layout:
 
 ## Built from
 
-- `themes/neon.json`: the colors above. It is named like the layout, so Settings offers it only there. The layout's root sets `"theme": "neon"`.
-- `layouts/neon.json`: a clone of `main` (Herdr 0.1.21) with these changes:
+- `themes/x-neon.json`: the colors above. It is named like the layout, so Settings offers it only there. The layout's root sets `"theme": "x-neon"`.
+- `layouts/x-neon.json`: a clone of `main` (Herdr 0.1.21) with these changes:
   - `tabs` block uses the `neon-tabs` mod.
   - `sheet` has no `corners`, `radius` or `border`; its `divider` is `{ "width": 1, "color": "#7fffe5" }`.
   - `main` block: `background` `#7fffe5` (shows in the 1 px pane gap), pane `focus` `{ "width": 1, "color": "#7fffe5" }`.
@@ -64,7 +64,7 @@ Left to right, the same regions as Herdr's `main` layout:
 
 ## Done when
 
-- `herdr-app check ~/.config/herdr-app/mods/neon-tabs` passes, and after `layout.switch {"name":"neon"}`, `herdr-app status` shows `"layout": "neon"` and `errors: []`.
+- `herdr-app check ~/.config/herdr-app/mods/neon-tabs` passes, and after `layout.switch {"name":"x-neon"}`, `herdr-app status` shows `"layout": "x-neon"` and `errors: []`.
 - `herdr-app shot` shows the cyan frame around the terminal with no line between the active tab and the terminal, and a line under every other part of the tab bar.
 - Selecting another tab moves the opening to it.
 - A split shows a cyan line between the panes.
